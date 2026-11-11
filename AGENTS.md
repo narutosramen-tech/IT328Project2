@@ -4,6 +4,12 @@ These conventions apply to AI-assisted changes in this project. Follow them
 for new code, edits, tests, and documentation unless a more specific user
 request overrides them.
 
+## Git ownership
+
+Do not commit, push, pull, merge, rebase, or otherwise modify Git history or
+remote branches on the user's behalf. The user performs all commits, pushes,
+pulls, and merges manually.
+
 ## Project context
 
 This is a Python project for converting NFAs to GNFAs and converting GNFAs to
@@ -169,3 +175,4 @@ fixing a bug, add a regression test that would have failed before the fix.
 - Update `README.md` when implementation behavior, input grammar, output grammar, CLI usage, or project status changes.
 - Keep the README roadmap and Kanban backlog synchronized with completed work.
 - Do not mark a task complete merely because a stub or placeholder exists.
+
