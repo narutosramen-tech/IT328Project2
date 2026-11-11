@@ -1,0 +1,97 @@
+# IT328 Programming Project 2 Roadmap
+
+## Assignment scope
+
+Build a program that simulates both deterministic and nondeterministic finite
+automata over the alphabet `{a,b}`. The input machine format is a comma-separated
+list of state declarations followed by transitions, for example:
+
+```text
+q0f,q1,q2,q0-b->q0,q0-a->q1,q1-b->q1,q1-a->q2,q2-a->q2,q2-b->q2
+```
+
+The start state is always `q0`; an `f` suffix marks an accepting state. The
+program must print the state (or states/threads) after each input character and
+finish with `accept` or `reject`.
+
+The assignment is due at 11:59 PM on December 6. The prompt does not specify a
+year; confirm the course year before publishing the final report or schedule.
+
+## Reusable project conventions
+
+- Follow `AGENTS.md` for Python style, validation, documentation, and AI
+  contribution disclosure.
+- Keep `.gitattributes` and the existing Python `.gitignore` unless the project
+  needs a documented change.
+- Use only the standard library; do not use a library that constructs or runs
+  DFAs/NFAs for us.
+- Preserve a clear separation between parsing, machine models, simulation, CLI
+  formatting, and tests.
+
+## Work plan
+
+1. **Project setup and design**
+   - Decide the module layout and command-line interaction.
+   - Define state, transition, DFA, and NFA data models.
+   - Record assumptions about malformed input and output formatting.
+
+2. **Shared parser and validation**
+   - Parse state declarations, accepting markers, and `qX-symbol->qY`
+     transitions.
+   - Enforce alphabet `{a,b}`, required `q0`, declared endpoints, and useful
+     duplicate/malformed-input errors.
+   - Add tests for valid input and invalid structure.
+
+3. **DFA simulation**
+   - Represent one destination for each state/symbol pair.
+   - Consume the string from left to right, printing the current state and
+     character read at each step.
+   - Accept exactly when the final state is accepting; define behavior for a
+     missing transition.
+
+4. **NFA simulation without epsilon transitions**
+   - Represent zero or more destinations for each state/symbol pair.
+   - Maintain the active set of threads/states after each character.
+   - Print every active thread in a deterministic order and accept when any
+     final active state is accepting.
+
+5. **CLI and output contract**
+   - Provide a straightforward way to select DFA or NFA simulation and supply
+     the machine/string input.
+   - Keep normal output machine-readable and free of debug text.
+   - Add examples matching the assignment’s required trace and final result.
+
+6. **Testing and verification**
+   - Test empty strings, accepting and rejecting paths, loops, missing DFA
+     transitions, NFA branching, duplicate destinations, and invalid input.
+   - Add integration tests for exact trace/output text.
+   - Run the complete test suite and `git diff --check` before submission.
+
+7. **Report and AI disclosure**
+   - Document each team member’s contribution.
+   - Explain the major algorithm steps with references to source files/functions.
+   - Include at least one worked example for each problem.
+   - Clearly identify AI-assisted portions of code and comments.
+
+8. **Demo and submission packaging**
+   - Run the instructor-provided test cases and capture a short demonstration.
+   - Ensure the video and report list all team members.
+   - Package one zip containing the final code and report; exclude caches and
+     unrelated media.
+
+## Definition of done
+
+- Both simulators work on the instructor’s test cases and produce the required
+  per-character trace plus `accept`/`reject`.
+- Invalid input fails clearly without silently changing the machine.
+- Tests, README usage instructions, report, AI disclosure, and demo materials
+  are current and reproducible.
+- Final submission is reviewed by the team before the December 6 deadline.
+
+## Open questions to resolve
+
+- What exact line format does the instructor expect for multiple NFA threads?
+- What should a DFA do when no transition exists for the current symbol?
+- Are the DFA and NFA definition and input string supplied interactively, from
+  files, or through instructor-specific test harness arguments?
+- What year applies to the stated December 6 deadline?
