@@ -23,6 +23,14 @@ year; confirm the course year before publishing the final report or schedule.
   contribution disclosure.
 - Keep `.gitattributes` and the existing Python `.gitignore` unless the project
   needs a documented change.
+- Reuse and adapt Project 1's `regex/` package for transition labels and
+  expression operations rather than replacing it with ad hoc strings.
+- Reuse and adapt the Project 1 automaton foundation: `State`, `Transition`,
+  `Automaton`, `NFA`, and `NFAParser`. Remove or ignore GNFA/conversion modules
+  that are unrelated to this assignment.
+- Preserve the existing package/test structure where it helps, while changing
+  epsilon-related behavior because this assignment explicitly excludes empty
+  string transitions.
 - Use only the standard library; do not use a library that constructs or runs
   DFAs/NFAs for us.
 - Preserve a clear separation between parsing, machine models, simulation, CLI
@@ -31,15 +39,17 @@ year; confirm the course year before publishing the final report or schedule.
 ## Work plan
 
 1. **Project setup and design**
-   - Decide the module layout and command-line interaction.
-   - Define state, transition, DFA, and NFA data models.
-   - Record assumptions about malformed input and output formatting.
+   - Start from the copied/adapted `regex/` and core `automaton/` structure.
+   - Decide where DFA behavior belongs alongside the reusable NFA model.
+   - Define the command-line interaction and record assumptions about malformed
+     input and output formatting.
 
-2. **Shared parser and validation**
+2. **Adapt shared parser and validation**
    - Parse state declarations, accepting markers, and `qX-symbol->qY`
      transitions.
-   - Enforce alphabet `{a,b}`, required `q0`, declared endpoints, and useful
-     duplicate/malformed-input errors.
+   - Adapt `NFAParser` and shared automaton validation to enforce alphabet
+     `{a,b}`, required `q0`, declared endpoints, and useful duplicate/malformed-
+     input errors.
    - Add tests for valid input and invalid structure.
 
 3. **DFA simulation**
@@ -95,3 +105,4 @@ year; confirm the course year before publishing the final report or schedule.
 - Are the DFA and NFA definition and input string supplied interactively, from
   files, or through instructor-specific test harness arguments?
 - What year applies to the stated December 6 deadline?
+
