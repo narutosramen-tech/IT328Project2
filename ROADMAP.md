@@ -17,6 +17,21 @@ finish with `accept` or `reject`.
 The assignment is due at 11:59 PM on December 6. The prompt does not specify a
 year; confirm the course year before publishing the final report or schedule.
 
+## Completed foundation import
+
+The reusable Project1 foundation has been imported into this repository:
+
+- The complete `regex/` package for transition-label expression objects.
+- `State`, `Transition`, and `Automaton` in `automaton/`.
+- Baseline `NFA` and `NFAParser` implementations.
+- Focused Project1 NFA tests as a starting point for adaptation.
+- `AGENTS.md`, `.gitattributes`, and the Project2 roadmap.
+
+This import is a starting point, not a completed assignment implementation.
+The remaining work is to adapt the parser/model for no epsilon transitions,
+implement DFA and NFA simulation, define the exact trace output, and complete
+the CLI, tests, report, and demo.
+
 ## Reusable project conventions
 
 - Follow `AGENTS.md` for Python style, validation, documentation, and AI
@@ -38,11 +53,12 @@ year; confirm the course year before publishing the final report or schedule.
 
 ## Work plan
 
-1. **Project setup and design**
-   - Start from the copied/adapted `regex/` and core `automaton/` structure.
-   - Decide where DFA behavior belongs alongside the reusable NFA model.
+1. **Project setup and design — remaining**
+   - Decide where DFA behavior belongs alongside the imported NFA model.
    - Define the command-line interaction and record assumptions about malformed
      input and output formatting.
+   - Remove or ignore imported Project1 modules that are unrelated to this
+     assignment, such as GNFA conversion code if it is added later.
 
 2. **Adapt shared parser and validation**
    - Parse state declarations, accepting markers, and `qX-symbol->qY`
@@ -105,4 +121,5 @@ year; confirm the course year before publishing the final report or schedule.
 - Are the DFA and NFA definition and input string supplied interactively, from
   files, or through instructor-specific test harness arguments?
 - What year applies to the stated December 6 deadline?
+
 
