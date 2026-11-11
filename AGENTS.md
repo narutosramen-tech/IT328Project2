@@ -12,12 +12,18 @@ pulls, and merges manually.
 
 ## Project context
 
-This is a Python project for converting NFAs to GNFAs and converting GNFAs to
-regular expressions. The main packages are:
+This is a Python project for parsing and simulating deterministic and
+nondeterministic finite automata over the alphabet `{a,b}`. The project reuses
+parts of the Project1 architecture, but its current goal is DFA/NFA execution
+and required per-character trace output. The main packages are:
 
-- `automaton/`: states, transitions, NFAs, GNFAs, parsers, converters, and formatters.
-- `regex/`: regular-expression nodes, operations, and rendering.
+- `automaton/`: states, transitions, shared automaton behavior, NFA/DFA models,
+  parsers, simulators, and output formatting.
+- `regex/`: reusable expression objects used to represent transition labels.
 - `tests/`: `unittest` test modules.
+
+GNFA conversion and NFA-to-regex conversion from Project1 are out of scope
+unless a later task explicitly brings them back.
 
 ## General editing rules
 
