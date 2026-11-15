@@ -8,7 +8,9 @@ request overrides them.
 
 Do not commit, push, pull, merge, rebase, or otherwise modify Git history or
 remote branches on the user's behalf. The user performs all commits, pushes,
-pulls, and merges manually.
+pulls, and merges manually. Do not use GitHub write operations that create
+commits or modify repository files, branches, or history; the user will handle
+those operations manually.
 
 ## Project context
 
@@ -106,7 +108,11 @@ unless a later task explicitly brings them back.
 - States use numeric names and render as `q<number>`.
 - Accepting states render with an `f` suffix, such as `q2f`.
 - NFA input uses `q0` as the start state.
-- NFA transitions may be labeled only `a`, `b`, or `e`.
+- NFA transitions may be labeled `a`, `b`, or `e` (epsilon).
+- DFA transitions may be labeled only `a` or `b`; epsilon transitions are
+  invalid for DFAs.
+- Empty-set transitions are not part of machine input. The reusable regex
+  empty-set object may remain available, but parsers must reject it in input.
 - NFA parallel transitions remain separate.
 - GNFA parallel transitions between the same ordered pair are combined with union, such as `aUb`.
 - GNFA missing edges use the empty-set expression `es`.

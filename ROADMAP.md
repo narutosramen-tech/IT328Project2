@@ -28,9 +28,10 @@ The reusable Project1 foundation has been imported into this repository:
 - `AGENTS.md`, `.gitattributes`, and the Project2 roadmap.
 
 This import is a starting point, not a completed assignment implementation.
-The remaining work is to adapt the parser/model for no epsilon transitions,
-implement DFA and NFA simulation, define the exact trace output, and complete
-the CLI, tests, report, and demo.
+The remaining work is to implement DFA and NFA simulation, preserve epsilon
+transitions for NFAs, reject epsilon transitions for DFAs, ensure empty-set
+transitions are not accepted as input, define the exact trace output, and
+complete the CLI, tests, report, and demo.
 
 ## Reusable project conventions
 
@@ -43,9 +44,10 @@ the CLI, tests, report, and demo.
 - Reuse and adapt the Project 1 automaton foundation: `State`, `Transition`,
   `Automaton`, `NFA`, and `NFAParser`. Remove or ignore GNFA/conversion modules
   that are unrelated to this assignment.
-- Preserve the existing package/test structure where it helps, while changing
-  epsilon-related behavior because this assignment explicitly excludes empty
-  string transitions.
+- Preserve the existing package/test structure where it helps. NFAs may use
+  epsilon transitions; DFAs may not. The assignment does not use empty-set
+  transitions, but the reusable regex empty-set object may remain available as
+  long as the parser rejects it in machine input.
 - Use only the standard library; do not use a library that constructs or runs
   DFAs/NFAs for us.
 - Preserve a clear separation between parsing, machine models, simulation, CLI
@@ -63,8 +65,10 @@ the CLI, tests, report, and demo.
 2. **Adapt shared parser and validation**
    - Parse state declarations, accepting markers, and `qX-symbol->qY`
      transitions.
-   - Adapt `NFAParser` and shared automaton validation to enforce alphabet
-     `{a,b}`, required `q0`, declared endpoints, and useful duplicate/malformed-
+   - Adapt `NFAParser` and shared automaton validation to allow NFA transitions
+     labeled `a`, `b`, or epsilon; reject epsilon for DFA definitions; and
+     reject empty-set transitions for all machine input.
+   - Enforce required `q0`, declared endpoints, and useful duplicate/malformed-
      input errors.
    - Add tests for valid input and invalid structure.
 
@@ -75,8 +79,9 @@ the CLI, tests, report, and demo.
    - Accept exactly when the final state is accepting; define behavior for a
      missing transition.
 
-4. **NFA simulation without epsilon transitions**
+4. **NFA simulation with epsilon transitions**
    - Represent zero or more destinations for each state/symbol pair.
+   - Compute epsilon-closure before processing input and after each transition.
    - Maintain the active set of threads/states after each character.
    - Print every active thread in a deterministic order and accept when any
      final active state is accepting.
