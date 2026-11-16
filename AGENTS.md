@@ -27,6 +27,25 @@ and required per-character trace output. The main packages are:
 GNFA conversion and NFA-to-regex conversion from Project1 are out of scope
 unless a later task explicitly brings them back.
 
+Project2 architecture decisions:
+
+- `DFA` and `NFA` are sibling concrete classes under `Automaton`. A DFA is
+  mathematically a restricted NFA, but the implementation keeps the models
+  separate so DFA determinism and NFA branching/epsilon behavior are enforced
+  explicitly.
+- Keep parsing separate from simulation. DFA and NFA parsers may share token
+  parsing and structural validation helpers, but each parser must enforce its
+  machine-specific transition rules.
+- Prefer separate `DFASimulator` and `NFASimulator` components for execution,
+  trace generation, and acceptance. Automaton classes should primarily represent
+  machine structure and invariants.
+- The CLI replaces Project1's GNFA/regex conversion menu with two simulation
+  choices: `1. DFA` and `2. NFA`. After selecting a mode, prompt separately for
+  the machine definition and input string.
+- Keep the CLI entry point, parsing, simulation, and output formatting as
+  distinct responsibilities so either simulator can be tested without driving
+  interactive input.
+
 ## General editing rules
 
 - Inspect the relevant files before changing them.
@@ -114,6 +133,8 @@ unless a later task explicitly brings them back.
 - Empty-set transitions are not part of machine input. The reusable regex
   empty-set object may remain available, but parsers must reject it in input.
 - NFA parallel transitions remain separate.
+- `DFA` and `NFA` are siblings beneath `Automaton`; do not implement `DFA` by
+  inheriting NFA transition or simulation behavior.
 - GNFA parallel transitions between the same ordered pair are combined with union, such as `aUb`.
 - GNFA missing edges use the empty-set expression `es`.
 - Machine-readable automaton output lists all states before all transitions.
@@ -181,6 +202,9 @@ fixing a bug, add a regression test that would have failed before the fix.
 - Return a nonzero exit code for invalid input or conversion failures.
 - Keep normal output free of debug messages and extra spaces.
 - Add help text and examples for new CLI modes or options.
+- The Project2 interactive menu selects `DFA` or `NFA`, then requests the
+  machine definition and input string separately. Project1's GNFA/regex menu is
+  not part of this project.
 
 ## Documentation rules
 
