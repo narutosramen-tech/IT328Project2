@@ -53,12 +53,39 @@ complete the CLI, tests, report, and demo.
 - Preserve a clear separation between parsing, machine models, simulation, CLI
   formatting, and tests.
 
+## Architecture and CLI decisions
+
+- Implement `DFA` and `NFA` as sibling concrete classes under `Automaton`.
+  Although a DFA is mathematically a restricted NFA, separate classes make
+  deterministic transition validation and NFA branching/epsilon behavior
+  explicit.
+- Keep parsing separate from simulation. Shared token and structural parsing
+  helpers are encouraged, but DFA and NFA parsers must enforce their own label
+  rules.
+- Prefer separate `DFASimulator` and `NFASimulator` components for execution,
+  trace output, and acceptance. The automaton classes should represent machine
+  structure and invariants rather than own the interactive CLI.
+- Replace Project1's GNFA/regex conversion menu with a two-option simulation
+  menu:
+
+  ```text
+  Select a machine to run:
+  1. DFA
+  2. NFA
+  ```
+
+  After the selection, the CLI prompts separately for the machine definition
+  and input string. The CLI, parsers, simulators, and output formatting should
+  remain independently testable.
+
 ## Work plan
 
 1. **Project setup and design — remaining**
-   - Decide where DFA behavior belongs alongside the imported NFA model.
-   - Define the command-line interaction and record assumptions about malformed
-     input and output formatting.
+   - Implement the sibling `DFA` model alongside the imported `NFA` model.
+   - Implement the two-option DFA/NFA simulation menu and separate machine and
+     input-string prompts.
+   - Record the remaining assumptions about malformed input and exact output
+     formatting.
    - Remove or ignore imported Project1 modules that are unrelated to this
      assignment, such as GNFA conversion code if it is added later.
 
@@ -87,8 +114,8 @@ complete the CLI, tests, report, and demo.
      final active state is accepting.
 
 5. **CLI and output contract**
-   - Provide a straightforward way to select DFA or NFA simulation and supply
-     the machine/string input.
+   - Implement the decided two-option menu: `1. DFA`, `2. NFA`.
+   - Prompt separately for the machine definition and input string.
    - Keep normal output machine-readable and free of debug text.
    - Add examples matching the assignment’s required trace and final result.
 
@@ -123,8 +150,9 @@ complete the CLI, tests, report, and demo.
 
 - What exact line format does the instructor expect for multiple NFA threads?
 - What should a DFA do when no transition exists for the current symbol?
-- Are the DFA and NFA definition and input string supplied interactively, from
-  files, or through instructor-specific test harness arguments?
+- Will the instructor test the interactive prompts directly, or invoke a
+  non-interactive CLI/API entry point? The default design remains interactive
+  prompts with independently testable parser and simulator components.
 - What year applies to the stated December 6 deadline?
 
 
