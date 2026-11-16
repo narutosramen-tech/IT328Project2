@@ -1,0 +1,103 @@
+name: Close parent when sub-issues are complete
+
+on:
+  issues:
+    types: [closed]
+
+permissions:
+  issues: write
+
+jobs:
+  update-parent:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Update parent issue
+        uses: actions/github-script@v7
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          script: |
+            const owner = context.repo.owner;
+            const repo = context.repo.repo;
+            const closedIssue = context.payload.issue;
+
+            let parent;
+
+            try {
+              const response = await github.request(
+                "GET /repos/{owner}/{repo}/issues/{issue_number}/parent",
+                {
+                  owner,
+                  repo,
+                  issue_number: closedIssue.number,
+                  headers: {
+                    accept: "application/vnd.github+json"
+                  }
+                }
+              );
+
+              parent = response.data;
+            } catch (error) {
+              if (error.status === 404) {
+                console.log("The closed issue has no parent.");
+                return;
+              }
+
+              throw error;
+            }
+
+            const currentAssignees = new Set(
+              (parent.assignees || []).map((user) => user.login)
+            );
+
+            for (const assignee of closedIssue.assignees || []) {
+              currentAssignees.add(assignee.login);
+            }
+
+            if (currentAssignees.size > 0) {
+              await github.rest.issues.update({
+                owner,
+                repo,
+                issue_number: parent.number,
+                assignees: [...currentAssignees]
+              });
+            }
+
+            const subIssuesResponse = await github.request(
+              "GET /repos/{owner}/{repo}/issues/{issue_number}/sub_issues",
+              {
+                owner,
+                repo,
+                issue_number: parent.number,
+                per_page: 100,
+                headers: {
+                  accept: "application/vnd.github+json"
+                }
+              }
+            );
+
+            const subIssues = subIssuesResponse.data;
+
+            const allSubIssuesClosed =
+              subIssues.length > 0 &&
+              subIssues.every((subIssue) => subIssue.state === "closed");
+
+            if (allSubIssuesClosed && parent.state === "open") {
+              await github.rest.issues.update({
+                owner,
+                repo,
+                issue_number: parent.number,
+                state: "closed",
+                state_reason: "completed"
+              });
+
+              console.log(
+                `Closed parent issue #${parent.number}: all sub-issues are closed.`
+              );
+            } else {
+              console.log(
+                `Parent issue #${parent.number} remains open; ` +
+                `${subIssues.filter((issue) => issue.state === "closed").length}/` +
+                `${subIssues.length} sub-issues are closed.`
+              );
+            }
