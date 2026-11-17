@@ -165,3 +165,11 @@ TODO: List where AI assisted work.
 
 - Comments
 - Planning
+
+## Contributions
+
+TODO: Write your contributions here.
+
+- Jon Bailey: 
+- Tolu Olatunbosun: 
+- Thomas Hrycenko: 

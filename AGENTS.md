@@ -108,7 +108,7 @@ Project2 architecture decisions:
   - `Raises:` for exceptions;
   - `Returns:` for return values.
 - Document defaults for optional parameters.
-- Explain why non-obvious logic exists, especially GNFA normalization and state elimination.
+- Explain why non-obvious logic exists, especially state elimination.
 - Prefer comments that explain intent, invariants, or algorithmic decisions over comments that repeat the code.
 - Keep comments accurate when behavior changes.
 - Do not claim that a method validates or preserves something unless the implementation actually does so.
