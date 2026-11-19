@@ -54,6 +54,7 @@ Project2 architecture decisions:
 - Use `apply_patch` for local file edits.
 - Do not use destructive commands such as `git reset --hard` or `git checkout --` unless explicitly requested.
 - Do not create generated files, caches, or build artifacts in the repository.
+- When adding a development-only file that is not strictly necessary to run or test the assignment, add it to `.gitattributes` with `export-ignore` so it is excluded from the submitted project version.
 - Do not add dependencies without documenting the reason and updating the project configuration if one exists.
 - Keep public behavior compatible unless the task explicitly requires a behavior change.
 - Report validation limitations honestly, especially when Python or a test runner is unavailable.

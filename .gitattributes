@@ -1,6 +1,12 @@
+# Keep the submitted project version focused on the assignment deliverables.
+# When adding a development-only file, add it to export-ignore below unless it
+# is required to run or test the project.
+
 AGENTS.md export-ignore
 DESCRIPTION.md export-ignore
 REPORT_IDEAS.md export-ignore
+ROADMAP.md export-ignore
 .gitignore export-ignore
 .vscode export-ignore
 .gitattributes export-ignore
+.github export-ignore
