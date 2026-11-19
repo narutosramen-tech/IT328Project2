@@ -24,6 +24,7 @@ The reusable Project1 foundation has been imported into this repository:
 - The complete `regex/` package for transition-label expression objects.
 - `State`, `Transition`, and `Automaton` in `automaton/`.
 - Baseline `NFA` and `NFAParser` implementations.
+- `DFAParser` implementation with DFA-specific label and determinism checks.
 - Focused Project1 NFA tests as a starting point for adaptation.
 - `AGENTS.md`, `.gitattributes`, and the Project2 roadmap.
 
@@ -89,7 +90,7 @@ complete the CLI, tests, report, and demo.
    - Remove or ignore imported Project1 modules that are unrelated to this
      assignment, such as GNFA conversion code if it is added later.
 
-2. **Adapt shared parser and validation**
+2. **Adapt shared parser and validation — complete for machine parsers**
    - Parse state declarations, accepting markers, and `qX-symbol->qY`
      transitions.
    - Adapt `NFAParser` and shared automaton validation to allow NFA transitions
