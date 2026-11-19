@@ -171,6 +171,6 @@ TODO: List where AI assisted work.
 
 TODO: Write your contributions here.
 
-- Jon Bailey: Wrote DFA class.
+- Jon Bailey: Wrote DFA, and DFAParser classes.
 - Tolu Olatunbosun:
 - Thomas Hrycenko:
