@@ -30,7 +30,7 @@ For each problem, the team must:
 
 ### Problem 1: DFA simulation
 
-Run a deterministic finite automaton on a string. A DFA has at most one
+Run a deterministic finite automaton on a string. A DFA has exactly one
 transition for each state and input symbol. DFA transitions may be labeled `a`
 or `b`; epsilon transitions are invalid for DFA input.
 
@@ -150,7 +150,7 @@ python -m unittest discover -v
 ```
 
 Relevant tests should cover valid and invalid machine definitions, accepting
-and rejecting paths, empty input, loops, missing DFA transitions, NFA branching,
+and rejecting paths, empty input, loops, complete DFA transitions, NFA branching,
 epsilon closure, duplicate destinations, exact trace output, and end-to-end CLI
 behavior.
 

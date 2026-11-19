@@ -14,9 +14,9 @@ class DFA(Automaton):
     Represent a deterministic finite automaton.
 
     A DFA transition may be labeled only with ``a`` or ``b``.  For each
-    source state and input symbol, at most one transition may exist.  Missing
-    transitions remain allowed so that the simulator can define their runtime
-    behavior separately from the machine structure.
+    source state and input symbol, exactly one transition must exist.
+    Self-loops are valid transitions and may be used to make the transition
+    function total.
 
     Attributes:
         states (list[State]): A list of all states in the DFA.
@@ -152,7 +152,7 @@ class DFA(Automaton):
 
         The start state must be q0.  Every transition must reference declared
         states, use ``a`` or ``b``, and have a unique source-state/symbol pair.
-        Missing transitions are allowed.
+        Every state must have one outgoing transition for each symbol.
 
         Returns:
             bool: True when the DFA satisfies these structural constraints.
@@ -184,4 +184,8 @@ class DFA(Automaton):
 
             seen.append(key)
 
-        return True
+        return all(
+            (state.name, symbol) in seen
+            for state in self.states
+            for symbol in ("a", "b")
+        )
