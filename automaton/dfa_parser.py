@@ -151,8 +151,8 @@ class DFAParser:
 
             if not self.dfa.validate_complete():
                 raise ValueError(
-                    "The DFA must declare q0 and contain only valid, "
-                    "deterministic transitions."
+                    "The DFA must declare q0 and have exactly one outgoing "
+                    "transition for both 'a' and 'b' from every state."
                 )
 
             return self.dfa

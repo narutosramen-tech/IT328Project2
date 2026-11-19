@@ -20,21 +20,33 @@ class TestDFAParser(unittest.TestCase):
         ) -> None:
         """Verify states, accepting markers, transitions, and whitespace."""
         dfa = DFAParser(
-            " q0, q1f, q0 - a -> q1, q0-b->q0, q1-a->q1 "
+            " q0, q1f, q0 - a -> q1, q0-b->q0, "
+            "q1-a->q1, q1-b->q0 "
         ).parse()
 
-        self.assertEqual(str(dfa), "q0,q1f,q0-a->q1,q0-b->q0,q1-a->q1")
+        self.assertEqual(
+            str(dfa),
+            "q0,q1f,q0-a->q1,q0-b->q0,q1-a->q1,q1-b->q0",
+        )
         self.assertEqual(dfa.start_state.name, 0)
         self.assertEqual([state.name for state in dfa.get_accepting_states()], [1])
 
-    def test_parse_self_loop_and_missing_transition(
+    def test_reject_incomplete_transition_function(
             self
         ) -> None:
-        """Verify self-loops parse and missing DFA transitions are allowed."""
-        dfa = DFAParser("q0,q1f,q0-a->q0,q1-b->q1").parse()
+        """Verify every state needs both symbol transitions."""
+        with self.assertRaises(ValueError):
+            DFAParser("q0,q1f,q0-a->q0,q1-b->q1").parse()
 
-        self.assertEqual(len(dfa.get_self_loops(0)), 1)
-        self.assertIsNone(dfa.get_transition(0, RegularExpression.b()))
+    def test_parse_self_loops_for_complete_transition_function(
+            self
+        ) -> None:
+        """Verify self-loops can supply every required transition."""
+        dfa = DFAParser(
+            "q0,q1f,q0-a->q0,q0-b->q0,q1-a->q1,q1-b->q1"
+        ).parse()
+
+        self.assertEqual(len(dfa.get_self_loops(0)), 2)
         self.assertTrue(dfa.validate_complete())
 
     def test_reject_empty_non_string_and_malformed_input_with_diagnostic(

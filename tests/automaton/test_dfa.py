@@ -26,10 +26,12 @@ class TestDFA(unittest.TestCase):
     def test_add_valid_transitions_and_lookup(
             self
         ) -> None:
-        """Verify one a and one b transition can leave the same state."""
+        """Verify a complete pair of symbol transitions is valid."""
         dfa = self.make_basic_dfa()
         a_transition = dfa.add_transition(0, 1, RegularExpression.a())
         b_transition = dfa.add_transition(0, 0, RegularExpression.b())
+        dfa.add_transition(1, 1, RegularExpression.a())
+        dfa.add_transition(1, 0, RegularExpression.b())
 
         self.assertIs(dfa.get_transition(0, RegularExpression.a()), a_transition)
         self.assertIs(dfa.get_transition(0, RegularExpression.b()), b_transition)
@@ -66,11 +68,15 @@ class TestDFA(unittest.TestCase):
     def test_invalid_endpoints_and_start_state_fail_validation(
             self
         ) -> None:
-        """Verify undeclared endpoints and a non-q0 start are rejected."""
+        """Verify endpoints, q0, and complete transition coverage are required."""
         dfa = self.make_basic_dfa()
 
         with self.assertRaises(ValueError):
             dfa.add_transition(0, 2, RegularExpression.a())
+
+        dfa.add_transition(0, 0, RegularExpression.a())
+        dfa.add_transition(0, 0, RegularExpression.b())
+        self.assertFalse(dfa.validate_complete())
 
         invalid_dfa = DFA()
         invalid_dfa.add_state(1)

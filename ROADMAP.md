@@ -104,8 +104,8 @@ complete the CLI, tests, report, and demo.
    - Represent one destination for each state/symbol pair.
    - Consume the string from left to right, printing the current state and
      character read at each step.
-   - Accept exactly when the final state is accepting; define behavior for a
-     missing transition.
+   - Accept exactly when the final state is accepting; definitions must not
+     contain missing transitions.
 
 4. **NFA simulation with epsilon transitions**
    - Represent zero or more destinations for each state/symbol pair.
@@ -121,7 +121,7 @@ complete the CLI, tests, report, and demo.
    - Add examples matching the assignment’s required trace and final result.
 
 6. **Testing and verification**
-   - Test empty strings, accepting and rejecting paths, loops, missing DFA
+   - Test empty strings, accepting and rejecting paths, loops, complete DFA
      transitions, NFA branching, duplicate destinations, and invalid input.
    - Add integration tests for exact trace/output text.
    - Run the complete test suite and `git diff --check` before submission.
@@ -150,7 +150,8 @@ complete the CLI, tests, report, and demo.
 ## Open questions to resolve
 
 - What exact line format does the instructor expect for multiple NFA threads?
-- What should a DFA do when no transition exists for the current symbol?
+- DFA definitions must provide a transition for every state and symbol; no
+  missing-transition runtime policy is needed.
 - Will the instructor test the interactive prompts directly, or invoke a
   non-interactive CLI/API entry point? The default design remains interactive
   prompts with independently testable parser and simulator components.
