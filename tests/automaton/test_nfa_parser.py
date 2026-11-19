@@ -50,6 +50,13 @@ class TestNFAParser(unittest.TestCase):
         with self.assertRaises(ValueError):
             NFAParser("q0,q1f,q0-c->q1").parse()
 
+    def test_reject_empty_set_transition_label(
+            self
+        ) -> None:
+        """Verify the reusable empty-set expression is not valid NFA input."""
+        with self.assertRaises(ValueError):
+            NFAParser("q0,q1f,q0-es->q1").parse()
+
     def test_reject_structurally_invalid_definitions(
             self
         ) -> None:
