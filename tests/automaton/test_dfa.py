@@ -30,12 +30,13 @@ class TestDFA(unittest.TestCase):
         dfa = self.make_basic_dfa()
         a_transition = dfa.add_transition(0, 1, RegularExpression.a())
         b_transition = dfa.add_transition(0, 0, RegularExpression.b())
-        dfa.add_transition(1, 1, RegularExpression.a())
-        dfa.add_transition(1, 0, RegularExpression.b())
+        a1_transition = dfa.add_transition(1, 1, RegularExpression.a())
+        b1_transition = dfa.add_transition(1, 0, RegularExpression.b())
 
         self.assertIs(dfa.get_transition(0, RegularExpression.a()), a_transition)
         self.assertIs(dfa.get_transition(0, RegularExpression.b()), b_transition)
-        self.assertIsNone(dfa.get_transition(1, RegularExpression.a()))
+        self.assertIs(dfa.get_transition(1, RegularExpression.a()), a1_transition)
+        self.assertIs(dfa.get_transition(1, RegularExpression.b()), b1_transition)
         self.assertTrue(dfa.validate_complete())
 
     def test_duplicate_state_symbol_transition_is_rejected(
