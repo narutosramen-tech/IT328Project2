@@ -211,5 +211,13 @@ fixing a bug, add a regression test that would have failed before the fix.
 
 - Update `README.md` when implementation behavior, input grammar, output grammar, CLI usage, or project status changes.
 - Keep the README roadmap and Kanban backlog synchronized with completed work.
+- Update `REPORT_IDEAS.md` when implementation work changes the report outline,
+  planned explanation, source references, worked examples, testing section, or
+  AI-assistance disclosure.
+- Update `DESCRIPTION.md` when the current project status, architecture,
+  implementation scope, or contribution record changes.
+- Keep the contributions table in `DESCRIPTION.md` current. Record only
+  confirmed work, identify contributors by their confirmed GitHub identity,
+  and mark unknown or unconfirmed contributors explicitly as pending.
 - Do not mark a task complete merely because a stub or placeholder exists.
 
