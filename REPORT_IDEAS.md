@@ -31,8 +31,8 @@ entries only after the team confirms the work and contributor identity.
 | Contributor | GitHub identity | Confirmed work |
 | --- | --- | --- |
 | Jon Bailey | `narutosramen-tech` | DFA model, DFA parser, DFA transition validation, parser tests, and related project documentation. |
-| Tolu Olatunbosun | `ToluO123` | Contributions to be confirmed from issues, commits, or team records. |
-| Thomas Hrycenko | GitHub identity pending | Contributions and GitHub identity to be confirmed. |
+| Tolu Olatunbosun | `ToluO123` | Please update confirmed work upon completion. |
+| Thomas Hrycenko | `thcen-dev` | Please update confirmed work upon completion. |
 
 The current GitHub issues describe work areas but do not assign completed work
 to individual contributors. Do not convert an issue title into a contribution
