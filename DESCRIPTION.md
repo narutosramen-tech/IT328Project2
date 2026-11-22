@@ -62,8 +62,8 @@ feature, test group, report section, demonstration task, or submission task.
 
 ## AI-assisted work
 
-AI assistance has been used for planning, comments, parser and test drafting,
-documentation drafting, and review. Team members remain responsible for
+AI assistance has been used for planning, comments, evaluating test coverage,
+documentation drafting, and review. Team members remain responsible for writing,
 reviewing, testing, correcting, and accepting the project changes.
 
 ## Related planning issues
