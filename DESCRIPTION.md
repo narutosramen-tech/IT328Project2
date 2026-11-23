@@ -34,13 +34,17 @@ Completed or substantially implemented:
 - Implemented `DFAParser` with DFA-specific symbol, determinism, endpoint, and
   complete-transition validation.
 - Added parser and automaton unit tests for valid and invalid definitions.
+- Added `NFASimulator.epsilon_closure()` for traversing initial and
+  post-transition epsilon paths, with tests for chains, branches, cycles, and
+  undeclared states.
 - Added documentation for the report outline, current status, and team
   contributions.
 
 Still in development:
 
 - DFA simulation and exact per-character trace output.
-- NFA epsilon-closure simulation and active-thread trace output.
+- NFA simulation beyond epsilon-closure computation and active-thread trace
+  output.
 - Final interactive CLI and exact output contract.
 - Instructor test execution, demonstration, final report, and submission
   packaging.
@@ -53,7 +57,7 @@ confirmed contributions and leaves unconfirmed work explicitly pending.
 
 | Contributor | GitHub identity | Contributions |
 | --- | --- | --- |
-| Jon Bailey | `narutosramen-tech` | DFA class, DFA parser, DFA transition validation, parser and DFA tests, and related README/roadmap/report documentation. |
+| Jon Bailey | `narutosramen-tech` | DFA class, DFA parser, DFA transition validation, parser and DFA tests, `NFASimulator.epsilon_closure()` and its tests, and related README/roadmap/report documentation. |
 | Tolu Olatunbosun | `ToluO123` | Contributions to be confirmed from project records. |
 | Thomas Hrycenko | GitHub identity pending | Contributions and GitHub identity to be confirmed. |
 
