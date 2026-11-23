@@ -9,6 +9,7 @@ from .dfa import DFA
 from .dfa_parser import DFAParser
 from .nfa import NFA
 from .nfa_parser import NFAParser
+from .nfa_simulator import NFASimulator
 from .state import State
 from .transition import Transition
 
@@ -18,6 +19,7 @@ __all__ = [
     "DFAParser",
     "NFA",
     "NFAParser",
+    "NFASimulator",
     "State",
     "Transition",
 ]
