@@ -28,11 +28,9 @@ The reusable Project1 foundation has been imported into this repository:
 - Focused Project1 NFA tests as a starting point for adaptation.
 - `AGENTS.md`, `.gitattributes`, and the Project2 roadmap.
 
-This import is a starting point, not a completed assignment implementation.
-The remaining work is to implement DFA and NFA simulation, preserve epsilon
-transitions for NFAs, reject epsilon transitions for DFAs, ensure empty-set
-transitions are not accepted as input, define the exact trace output, and
-complete the CLI, tests, report, and demo.
+The DFA simulator now reads each character, records the state, and checks
+acceptance. NFA simulation, the CLI, final output wording, report, and demo
+still need work.
 
 ## Reusable project conventions
 
@@ -100,7 +98,7 @@ complete the CLI, tests, report, and demo.
      input errors.
    - Add tests for valid input and invalid structure.
 
-3. **DFA simulation**
+3. **DFA simulation — implemented; inal output pend.**
    - Represent one destination for each state/symbol pair.
    - Consume the string from left to right, printing the current state and
      character read at each step.

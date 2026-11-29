@@ -31,7 +31,7 @@ entries only after the team confirms the work and contributor identity.
 | Contributor | GitHub identity | Confirmed work |
 | --- | --- | --- |
 | Jon Bailey | `narutosramen-tech` | DFA model, DFA parser, DFA transition validation, parser tests, and related project documentation. |
-| Tolu Olatunbosun | `ToluO123` | Please update confirmed work upon completion. |
+| Tolu Olatunbosun | `ToluO123` | DFA simulator and its tests. |
 | Thomas Hrycenko | `thcen-dev` | Please update confirmed work upon completion. |
 
 The current GitHub issues describe work areas but do not assign completed work
@@ -71,8 +71,7 @@ Suggested source reference: `automaton/dfa_parser.py`.
 
 Describe consuming the input left to right, looking up one transition per
 symbol, producing the required per-character trace, and checking whether the
-final state is accepting. Add the final simulator source reference when that
-component is implemented.
+final state is accepting. The simulator code is in `automaton/dfa_simulator.py`.
 
 ### 4.5 DFA worked example
 
@@ -122,6 +121,7 @@ Suggested test references:
 - `tests/automaton/test_dfa_parser.py`
 - `tests/automaton/test_nfa.py`
 - `tests/automaton/test_nfa_parser.py`
+- `tests/automaton/test_dfa_simulator.py`
 
 Record the exact test command and any environment limitations in the final
 report.

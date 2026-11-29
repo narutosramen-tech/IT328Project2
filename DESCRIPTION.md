@@ -33,6 +33,7 @@ Completed or substantially implemented:
   structural validation, and malformed-input rejection.
 - Implemented `DFAParser` with DFA-specific symbol, determinism, endpoint, and
   complete-transition validation.
+- Added a DFA simulator that shows the state after each character and says accept or reject. Tests cover empty input, bad characters, and missing arrows.
 - Added parser and automaton unit tests for valid and invalid definitions.
 - Added `NFASimulator.epsilon_closure()` for traversing initial and
   post-transition epsilon paths, with tests for chains, branches, cycles, and
@@ -42,7 +43,7 @@ Completed or substantially implemented:
 
 Still in development:
 
-- DFA simulation and exact per-character trace output.
+- Connecting the DFA simulator to the CLI and confirming the final output format.
 - NFA simulation beyond epsilon-closure computation and active-thread trace
   output.
 - Final interactive CLI and exact output contract.
@@ -58,7 +59,7 @@ confirmed contributions and leaves unconfirmed work explicitly pending.
 | Contributor | GitHub identity | Contributions |
 | --- | --- | --- |
 | Jon Bailey | `narutosramen-tech` | DFA class, DFA parser, DFA transition validation, parser and DFA tests, `NFASimulator.epsilon_closure()` and its tests, and related README/roadmap/report documentation. |
-| Tolu Olatunbosun | `ToluO123` | Contributions to be confirmed from project records. |
+| Tolu Olatunbosun | `ToluO123` | DFA simulator and its focused tests. |
 | Thomas Hrycenko | GitHub identity pending | Contributions and GitHub identity to be confirmed. |
 
 The contribution table must be updated whenever a team member completes a

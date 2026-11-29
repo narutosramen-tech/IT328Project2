@@ -11,10 +11,10 @@ team members and describe each member's contribution.
 
 ## Status
 
-The Project1 regular-expression and automaton foundation has been imported and
-is being adapted for this assignment. The DFA and NFA models and their
-definition parsers are implemented; simulators, final CLI, exact trace format,
-report, and demonstration are still in development.
+The DFA and NFA models and parsers are implemented. The DFA simulator now
+records the state after each character and returns accept or reject.
+NFA simulation, the CLI, exact output format, report, and demo are still in
+development.
 
 ## Assignment requirements
 
@@ -172,5 +172,5 @@ TODO: List where AI assisted work.
 TODO: Write your contributions here.
 
 - Jon Bailey: Wrote DFA, and DFAParser classes.
-- Tolu Olatunbosun:
+- Tolu Olatunbosun: Implemented the DFA simulator and its tests.
 - Thomas Hrycenko:
