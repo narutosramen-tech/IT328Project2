@@ -67,32 +67,39 @@ class TestNFASimulator(unittest.TestCase):
 
         self.assertEqual(
             NFASimulator(nfa).simulate("ab"),
-            ["q2 a", "q3 a", "q4 b", "accept"],
+            [
+                ["reject"],
+                ["q2 a", "reject"],
+                ["q3 a", "q4 b", "accept"],
+            ],
         )
 
-    def test_simulate_sorts_branches_and_merges_paths(
+    def test_simulate_keeps_parallel_threads_and_rejects_first(
             self
         ) -> None:
-        """Print each active state once, in numeric order."""
+        """Keep duplicate paths separate and put rejections first."""
         nfa = NFAParser(
-            "q0,q1f,q2,q3,q0-a->q3,q0-a->q2,q0-a->q1,"
-            "q2-e->q1,q3-e->q1,q3-e->q1"
+            "q0,q1f,q2,q0-a->q1,q0-a->q2,q0-a->q1"
         ).parse()
 
         self.assertEqual(
             NFASimulator(nfa).simulate("a"),
-            ["q1 a", "q2 a", "q3 a", "accept"],
+            [
+                ["q2 a", "reject"],
+                ["q1 a", "accept"],
+                ["q1 a", "accept"],
+            ],
         )
 
     def test_simulate_orders_state_names_numerically(
             self
         ) -> None:
         """Keep q2 before q10 regardless of transition order."""
-        nfa = NFAParser("q0,q10,q2f,q0-a->q10,q0-a->q2").parse()
+        nfa = NFAParser("q0,q10,q2,q0-a->q10,q0-a->q2").parse()
 
         self.assertEqual(
             NFASimulator(nfa).simulate("a"),
-            ["q2 a", "q10 a", "accept"],
+            [["q2 a", "reject"], ["q10 a", "reject"]],
         )
 
     def test_simulate_keeps_all_threads_through_a_loop(
@@ -105,7 +112,10 @@ class TestNFASimulator(unittest.TestCase):
 
         self.assertEqual(
             NFASimulator(nfa).simulate("ab"),
-            ["q0 a", "q1 a", "q2 b", "accept"],
+            [
+                ["q0 a", "reject"],
+                ["q1 a", "q2 b", "accept"],
+            ],
         )
 
     def test_simulate_empty_input_can_accept_by_epsilon(
@@ -114,10 +124,13 @@ class TestNFASimulator(unittest.TestCase):
         """Check the initial closure when no character is read."""
         nfa = NFAParser("q0,q1f,q0-e->q1").parse()
 
-        self.assertEqual(NFASimulator(nfa).simulate(""), ["accept"])
+        self.assertEqual(
+            NFASimulator(nfa).simulate(""),
+            [["reject"], ["accept"]],
+        )
 
         accepting_start = NFAParser("q0f").parse()
-        self.assertEqual(NFASimulator(accepting_start).simulate(""), ["accept"])
+        self.assertEqual(NFASimulator(accepting_start).simulate(""), [["accept"]])
 
     def test_simulate_rejects_when_all_threads_stop(
             self
@@ -127,7 +140,7 @@ class TestNFASimulator(unittest.TestCase):
 
         self.assertEqual(
             NFASimulator(nfa).simulate("ab"),
-            ["q1 a", "reject"],
+            [["q1 a", "reject"]],
         )
 
     def test_simulate_rejects_invalid_input_and_machine(
