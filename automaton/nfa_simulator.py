@@ -4,6 +4,8 @@ Authors: Jon Bailey, Thomas Hrycenko, and Tolu Olatunbosun
 All code was written by students and all comments were written by AI.
 """
 
+from regex import RegularExpression
+
 from .nfa import NFA
 from .state import State
 
@@ -83,3 +85,52 @@ class NFASimulator:
                     pending.append(transition.end)
 
         return closure
+
+    def simulate(
+            self,
+            text: str
+        ) -> list[str]:
+        """
+        Run the NFA and record every active state after each character.
+
+        Epsilon transitions are followed before reading input and after each
+        character. States are printed in numeric order so the trace is stable
+        even when several paths reach the same state.
+
+        Args:
+            text (str): A string containing only a and b.
+
+        Raises:
+            TypeError: If text is not a string.
+            ValueError: If text has another character or the NFA is invalid.
+
+        Returns:
+            list[str]: Trace lines followed by accept or reject.
+        """
+        if not isinstance(text, str):
+            raise TypeError("The input must be a string.")
+
+        if any(char not in "ab" for char in text):
+            raise ValueError("The string can only contain a and b.")
+
+        if not self.nfa.validate_complete():
+            raise ValueError("The NFA needs a valid q0 start state.")
+
+        active = self.epsilon_closure({self.nfa.start_state})
+        output: list[str] = []
+
+        for char in text:
+            label = RegularExpression.a() if char == "a" else RegularExpression.b()
+            destinations = {
+                transition.end
+                for transition in self.nfa.transitions
+                if transition.start in active and transition.expression == label
+            }
+            active = self.epsilon_closure(destinations)
+
+            for state in sorted(active, key=lambda state: state.name):
+                output.append(f"{state.to_string(False)} {char}")
+
+        result = "accept" if any(state.is_accepting for state in active) else "reject"
+        output.append(result)
+        return output
