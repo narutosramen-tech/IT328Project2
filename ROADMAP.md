@@ -98,7 +98,7 @@ still need work.
      input errors.
    - Add tests for valid input and invalid structure.
 
-3. **DFA simulation — implemented; inal output pend.**
+3. **DFA simulation — implemented; Final output pend.**
    - Represent one destination for each state/symbol pair.
    - Consume the string from left to right, printing the current state and
      character read at each step.
