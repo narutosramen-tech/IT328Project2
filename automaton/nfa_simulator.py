@@ -4,6 +4,8 @@ Authors: Jon Bailey, Thomas Hrycenko, and Tolu Olatunbosun
 All code was written by students and all comments were written by AI.
 """
 
+from regex import RegularExpression
+
 from .nfa import NFA
 from .state import State
 
@@ -83,3 +85,70 @@ class NFASimulator:
                     pending.append(transition.end)
 
         return closure
+
+    def simulate(
+            self,
+            text: str
+        ) -> list[list[str]]:
+        """
+        Run the NFA and keep a separate trace for every thread.
+
+        A matching transition creates a new thread with its own trace. Epsilon
+        closure is checked before input and after each transition. A thread
+        rejects as soon as it cannot read a character. Completed rejecting
+        threads come before accepting threads.
+
+        Args:
+            text (str): A string containing only a and b.
+
+        Raises:
+            TypeError: If text is not a string.
+            ValueError: If text has another character or the NFA is invalid.
+
+        Returns:
+            list[list[str]]: One trace per thread, each ending in a result.
+        """
+        if not isinstance(text, str):
+            raise TypeError("The input must be a string.")
+
+        if any(char not in "ab" for char in text):
+            raise ValueError("The string can only contain a and b.")
+
+        if not self.nfa.validate_complete():
+            raise ValueError("The NFA needs a valid q0 start state.")
+
+        initial_states = self.epsilon_closure({self.nfa.start_state})
+        threads: list[tuple[State, list[str]]] = [
+            (state, []) for state in sorted(initial_states, key=lambda state: state.name)
+        ]
+        finished: list[list[str]] = []
+
+        for char in text:
+            label = RegularExpression.a() if char == "a" else RegularExpression.b()
+            next_threads: list[tuple[State, list[str]]] = []
+
+            for state, trace in threads:
+                matches = sorted(
+                    (
+                        transition for transition in self.nfa.transitions
+                        if transition.start == state and transition.expression == label
+                    ),
+                    key=lambda transition: transition.end.name,
+                )
+                if not matches:
+                    finished.append(trace + ["reject"])
+
+                for transition in matches:
+                    reached = self.epsilon_closure({transition.end})
+                    for next_state in sorted(reached, key=lambda state: state.name):
+                        line = f"{next_state.to_string(False)} {char}"
+                        next_threads.append((next_state, trace + [line]))
+
+            threads = next_threads
+
+        for state, trace in threads:
+            result = "accept" if state.is_accepting else "reject"
+            finished.append(trace + [result])
+
+        finished.sort(key=lambda trace: trace[-1] == "accept")
+        return finished
