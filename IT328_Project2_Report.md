@@ -143,27 +143,20 @@ state that does not belong to the NFA.
 
 ## Step 3 Process Each Input Character
 
-For each input character, the completed simulator will inspect every state in
-the current epsilon-closed active set. It will follow all transitions labeled
-with that character, combine their destinations into the next active set, and
-then compute epsilon closure on that set. The simulator must preserve all
-possible paths instead of selecting only one destination.
-
-<!-- TODO: Complete this section after the NFA character-transition algorithm
-and active-thread trace format are implemented. Document the exact data flow
-and the deterministic ordering used when active states are printed. -->
+For each input character, `NFASimulator.simulate()` inspects every state in the
+current epsilon-closed active set. It follows all transitions labeled with
+that character, preserves each destination as a separate thread, and then
+computes epsilon closure on each resulting thread. Trace entries use
+`<destination-state> <character>` for consuming transitions and
+`<destination-state> e` for epsilon transitions. Threads are ordered
+deterministically, with rejecting threads before accepting threads.
 
 ## Step 4 Determine Acceptance
 
-After the last character, the completed simulator will inspect the final
-epsilon-closed active set. The result is `accept` when any active state is
-accepting. If no active state is accepting, the result is `reject`. For an
+After the last character, the simulator inspects every final thread. A thread
+ends in `accept` when its state is accepting and `reject` otherwise. For an
 empty input string, acceptance is determined after computing the epsilon
 closure of `q0`.
-
-<!-- TODO: Verify and document this behavior with executable tests for empty
-input, accepting epsilon paths, rejecting paths, branching paths, loops, and
-parallel transitions. -->
 
 ## Worked Example for Problem 2
 
@@ -180,12 +173,16 @@ with any states reachable from it by epsilon transitions. On input `b`, the
 transition `q1-b->q2` reaches the accepting state `q2`, so the input `ab` is
 accepted.
 
-The final report should show the exact active-state trace produced by the
-completed simulator.
+The trace for input `ab` is represented as:
 
-<!-- TODO: Replace this provisional walkthrough with the actual trace and
-acceptance output once NFASimulator.simulate() exists. Include an example that
-demonstrates branching or parallel transitions as required by the assignment. -->
+```text
+reject
+q1 e q1 a q2 b accept
+```
+
+The first line is the thread that remains at `q0` and cannot consume `a`. The
+second line preserves the initial epsilon transition, then the `a` and `b`
+transitions to accepting state `q2`.
 
 # Testing and Program Output
 
