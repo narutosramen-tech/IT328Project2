@@ -28,9 +28,9 @@ The reusable Project1 foundation has been imported into this repository:
 - Focused Project1 NFA tests as a starting point for adaptation.
 - `AGENTS.md`, `.gitattributes`, and the Project2 roadmap.
 
-The DFA simulator now reads each character, records the state, and checks
-acceptance. NFA simulation, the CLI, final output wording, report, and demo
-still need work.
+The DFA and NFA simulators, CLI, and confirmed output wording are implemented.
+The instructor test cases were dry-run and the demo was recorded. The final
+report remains in progress.
 
 ## Reusable project conventions
 
@@ -83,8 +83,8 @@ still need work.
    - Implement the sibling `DFA` model alongside the imported `NFA` model.
    - Implement the two-option DFA/NFA simulation menu and separate machine and
      input-string prompts.
-   - Record the remaining assumptions about malformed input and exact output
-     formatting.
+   - Record the remaining assumptions about malformed input; output formatting
+     has been confirmed against the instructor's expectations.
    - Remove or ignore imported Project1 modules that are unrelated to this
      assignment, such as GNFA conversion code if it is added later.
 
@@ -121,7 +121,7 @@ still need work.
 6. **Testing and verification**
    - Test empty strings, accepting and rejecting paths, loops, complete DFA
      transitions, NFA branching, duplicate destinations, and invalid input.
-   - Add integration tests for exact trace/output text.
+   - Add integration tests for exact trace/output text where needed.
    - Run the complete test suite and `git diff --check` before submission.
 
 7. **Report and AI disclosure**
@@ -131,10 +131,8 @@ still need work.
    - Clearly identify AI-assisted portions of code and comments.
 
 8. **Demo and submission packaging**
-   - Run the instructor-provided test cases and capture a short demonstration.
-   - Ensure the video and report list all team members.
-   - Package one zip containing the final code and report; exclude caches and
-     unrelated media.
+   - Instructor test cases were dry-run and the demonstration was recorded.
+   - The project was submitted; the final report remains in progress.
 
 ## Definition of done
 
@@ -147,12 +145,8 @@ still need work.
 
 ## Open questions to resolve
 
-- What exact line format does the instructor expect for multiple NFA threads?
 - DFA definitions must provide a transition for every state and symbol; no
   missing-transition runtime policy is needed.
-- Will the instructor test the interactive prompts directly, or invoke a
-  non-interactive CLI/API entry point? The default design remains interactive
-  prompts with independently testable parser and simulator components.
 - What year applies to the stated December 6 deadline?
 
 

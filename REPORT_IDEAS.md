@@ -32,7 +32,7 @@ entries only after the team confirms the work and contributor identity.
 | --- | --- | --- |
 | Jon Bailey | `narutosramen-tech` | DFA model, DFA parser, DFA transition validation, parser tests, and related project documentation. |
 | Tolu Olatunbosun | `ToluO123` | DFA simulator and its tests. |
-| Thomas Hrycenko | `thcen-dev` | Please update confirmed work upon completion. |
+| Thomas Hyrcenko | `thcen-dev` | `NFASimulator` class and focused tests. |
 
 The current GitHub issues describe work areas but do not assign completed work
 to individual contributors. Do not convert an issue title into a contribution

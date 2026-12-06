@@ -11,10 +11,11 @@ team members and describe each member's contribution.
 
 ## Status
 
-The DFA and NFA models and parsers are implemented. The DFA simulator now
-records the state after each character and returns accept or reject.
-NFA simulation, the CLI, exact output format, report, and demo are still in
-development.
+The DFA and NFA models, parsers, simulators, trace formatting, and interactive
+CLI are implemented. The automated tests cover the machine models, parser
+validation, DFA execution, NFA epsilon closure and branching, and exact trace
+results. The instructor test cases were dry-run, the demonstration was
+recorded, and the project was submitted. The final report remains in progress.
 
 ## Assignment requirements
 
@@ -81,7 +82,7 @@ Automaton
 A DFA is mathematically a restricted NFA, but separate classes make DFA
 determinism and NFA branching and epsilon behavior explicit.
 
-The planned responsibilities are:
+The responsibilities are:
 
 - `Automaton`: shared states, transitions, start-state, and accepting-state
   structure.
@@ -93,9 +94,10 @@ The planned responsibilities are:
 
 GNFA conversion and NFA-to-regex conversion are out of scope for this project.
 
-## Planned CLI
+## CLI workflow
 
-The Project1 GNFA/regex conversion menu is replaced with a simulation menu:
+The Project1 GNFA/regex conversion menu has been replaced with a simulation
+menu:
 
 ```text
 Select a machine to run:
@@ -103,9 +105,13 @@ Select a machine to run:
 2. NFA
 ```
 
-After selecting a mode, the program will prompt separately for the machine
-definition and input string. The parser and simulators should remain usable
-without interactive input so they can be tested independently.
+After selecting a mode, the program prompts separately for the machine
+definition and input string. Invalid definitions and input strings are
+reported on standard error and the corresponding prompt is repeated. Once a
+machine is parsed, the same machine can be used for multiple input strings.
+Press Enter after a result to simulate another string, `q` to return to the
+main menu, or `quit` to exit. `q` and `quit` are also available while entering
+a machine definition; the main-menu `q`/`quit` exits the program.
 
 Run the interactive program from the project root with:
 
@@ -113,24 +119,29 @@ Run the interactive program from the project root with:
 python main.py
 ```
 
-Use `q` to return to the main menu and `quit` to exit from any prompt. After a
-machine is parsed, multiple input strings can be simulated before returning to
-the main menu.
+The parsers and simulators are reusable independently of interactive input, so
+unit and integration tests can exercise them without driving the CLI.
 
 ## Output requirements
 
-The final output must:
+The implemented output contract is:
 
 - Print the current DFA state and character just read for each input character.
 - Print the current state for every active NFA thread and the character just
   read for each input character.
-- Finish with exactly `accept` or `reject` according to the selected machine.
-- Keep normal machine-readable output free of debug messages and unnecessary
+- Finish each DFA trace, or each NFA thread trace, with exactly `accept` or
+  `reject` according to that path.
+- Keep trace output on standard output and human-readable diagnostics on
+  standard error. Normal output contains no debug messages or unnecessary
   spaces.
 
-NFA active states are printed in deterministic order, with one line for each
-thread and trace entries separated by single spaces. Epsilon transitions are
-shown as `<destination-state> e` so each thread retains its complete path.
+For a DFA, each consumed character produces one line in the form
+`<destination-state> <character>`, followed by the final result. Empty input
+therefore produces only `accept` or `reject`. For an NFA, the CLI prints one
+space-separated line for each active thread. Epsilon transitions are shown as
+`<destination-state> e` so each thread retains its complete path. Threads are
+ordered deterministically, with rejecting completed threads before accepting
+threads.
 
 ## Project structure
 
@@ -150,10 +161,11 @@ Run the complete test suite from the project root with:
 python -m unittest discover -v
 ```
 
-Relevant tests should cover valid and invalid machine definitions, accepting
-and rejecting paths, empty input, loops, complete DFA transitions, NFA branching,
-epsilon closure, duplicate destinations, exact trace output, and end-to-end CLI
-behavior.
+The test suite covers valid and invalid machine definitions, accepting and
+rejecting paths, empty input, loops, complete DFA transitions, NFA branching,
+epsilon closure, duplicate destinations, and exact simulator trace output.
+The CLI uses these same parser and simulator components, while its interactive
+prompt behavior is documented above.
 
 Before a change is committed, inspect the diff and run:
 
@@ -161,17 +173,24 @@ Before a change is committed, inspect the diff and run:
 git diff --check
 ```
 
+The completed submission workflow included running the instructor's machine
+definitions and input strings through `python main.py`, recording the demo,
+reviewing the AI-assistance disclosure, and submitting the project. Do not
+include caches or other generated files in future submission packages.
+
 ## AI-assisted work
 
-TODO: List where AI assisted work.
-
-- Comments
-- Planning
+AI assistance has been used for planning, comments, test-coverage review,
+documentation drafting, and code review. Team members remain responsible for
+reviewing, testing, correcting, and accepting the project changes.
 
 ## Contributions
 
-TODO: Write your contributions here.
+Confirmed contributions are tracked in `DESCRIPTION.md`; update that table as
+the team confirms additional implementation, report, demonstration, or
+submission work.
 
-- Jon Bailey: Wrote DFA, and DFAParser classes.
-- Tolu Olatunbosun: Implemented the DFA simulator and its tests.
-- Thomas Hrycenko:
+- Jon Bailey: DFA model and parser, DFA transition validation, parser and DFA
+  tests, epsilon-closure work and tests, and related documentation.
+- Tolu Olatunbosun: DFA simulator and focused tests.
+- Thomas Hyrcenko: `NFASimulator` class and focused tests.
