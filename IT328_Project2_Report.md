@@ -23,6 +23,8 @@ Tolu Olatunbosun: Implemented the `DFASimulator` and its focused tests.
 
 Thomas Hyrcenko: Implemented the `NFASimulator` class and its focused tests.
 
+All other items came from the Project 1 implementation.
+
 # Problem 1 DFA Simulation
 
 ## Algorithm Summary
