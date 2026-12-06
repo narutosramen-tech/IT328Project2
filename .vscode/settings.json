@@ -3,7 +3,8 @@
         "GNFA",
         "Hrycenko",
         "Olatunbosun",
-        "stringable"
+        "stringable",
+        "thcen"
     ],
     "python.testing.unittestArgs": [
         "-v",
