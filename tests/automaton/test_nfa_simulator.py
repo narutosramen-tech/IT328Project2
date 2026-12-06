@@ -69,8 +69,24 @@ class TestNFASimulator(unittest.TestCase):
             NFASimulator(nfa).simulate("ab"),
             [
                 ["reject"],
-                ["q2 a", "reject"],
-                ["q3 a", "q4 b", "accept"],
+                ["q1 e", "q2 a", "reject"],
+                ["q1 e", "q2 a", "q3 e", "q4 b", "accept"],
+            ],
+        )
+
+    def test_simulate_preserves_initial_epsilon_path_when_input_fails(
+            self
+        ) -> None:
+        """Keep the initial epsilon transition in a rejecting trace."""
+        nfa = NFAParser(
+            "q0,q1,q2,q3f,q4,q0-e->q1,q1-b->q3"
+        ).parse()
+
+        self.assertEqual(
+            NFASimulator(nfa).simulate("aaa"),
+            [
+                ["reject"],
+                ["q1 e", "reject"],
             ],
         )
 
@@ -126,7 +142,7 @@ class TestNFASimulator(unittest.TestCase):
 
         self.assertEqual(
             NFASimulator(nfa).simulate(""),
-            [["reject"], ["accept"]],
+            [["reject"], ["q1 e", "accept"]],
         )
 
         accepting_start = NFAParser("q0f").parse()

@@ -4,6 +4,8 @@ Authors: Jon Bailey, Thomas Hrycenko, and Tolu Olatunbosun
 All code was written by students and all comments were written by AI.
 """
 
+from collections import deque
+
 from regex import RegularExpression
 
 from .nfa import NFA
@@ -86,6 +88,57 @@ class NFASimulator:
 
         return closure
 
+    def _epsilon_closure_threads(
+            self,
+            threads: list[tuple[State, list[str]]]
+        ) -> list[tuple[State, list[str]]]:
+        """Expand epsilon paths while preserving each thread's trace.
+
+        Args:
+            threads (list[tuple[State, list[str]]]): States and traces from
+                which epsilon traversal should begin.
+
+        Returns:
+            list[tuple[State, list[str]]]: One state and trace for every
+                epsilon-reachable thread. Epsilon cycles are stopped per path.
+        """
+        pending: deque[tuple[State, list[str], set[State]]] = deque(
+            (state, trace, {state}) for state, trace in threads
+        )
+        expanded: list[tuple[State, list[str]]] = []
+
+        while pending:
+            state, trace, path_states = pending.popleft()
+            expanded.append((state, trace))
+
+            epsilon_transitions = sorted(
+                (
+                    transition for transition in self.nfa.transitions
+                    if (
+                        transition.start == state
+                        and transition.expression.is_epsilon()
+                    )
+                ),
+                key=lambda transition: transition.end.name,
+            )
+
+            for transition in epsilon_transitions:
+                if transition.end in path_states:
+                    continue
+
+                next_trace = trace + [
+                    f"{transition.end.to_string(False)} e"
+                ]
+                pending.append(
+                    (
+                        transition.end,
+                        next_trace,
+                        path_states | {transition.end},
+                    )
+                )
+
+        return expanded
+
     def simulate(
             self,
             text: str
@@ -94,9 +147,10 @@ class NFASimulator:
         Run the NFA and keep a separate trace for every thread.
 
         A matching transition creates a new thread with its own trace. Epsilon
-        closure is checked before input and after each transition. A thread
-        rejects as soon as it cannot read a character. Completed rejecting
-        threads come before accepting threads.
+        transitions are included in that trace and closure is checked before
+        input and after each transition. A thread rejects as soon as it cannot
+        read a character. Completed rejecting threads come before accepting
+        threads.
 
         Args:
             text (str): A string containing only a and b.
@@ -117,15 +171,14 @@ class NFASimulator:
         if not self.nfa.validate_complete():
             raise ValueError("The NFA needs a valid q0 start state.")
 
-        initial_states = self.epsilon_closure({self.nfa.start_state})
-        threads: list[tuple[State, list[str]]] = [
-            (state, []) for state in sorted(initial_states, key=lambda state: state.name)
-        ]
+        threads = self._epsilon_closure_threads(
+            [(self.nfa.start_state, [])]
+        )
         finished: list[list[str]] = []
 
         for char in text:
             label = RegularExpression.a() if char == "a" else RegularExpression.b()
-            next_threads: list[tuple[State, list[str]]] = []
+            next_seeds: list[tuple[State, list[str]]] = []
 
             for state, trace in threads:
                 matches = sorted(
@@ -139,12 +192,10 @@ class NFASimulator:
                     finished.append(trace + ["reject"])
 
                 for transition in matches:
-                    reached = self.epsilon_closure({transition.end})
-                    for next_state in sorted(reached, key=lambda state: state.name):
-                        line = f"{next_state.to_string(False)} {char}"
-                        next_threads.append((next_state, trace + [line]))
+                    line = f"{transition.end.to_string(False)} {char}"
+                    next_seeds.append((transition.end, trace + [line]))
 
-            threads = next_threads
+            threads = self._epsilon_closure_threads(next_seeds)
 
         for state, trace in threads:
             result = "accept" if state.is_accepting else "reject"

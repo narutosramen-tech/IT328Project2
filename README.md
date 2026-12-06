@@ -129,7 +129,8 @@ The final output must:
   spaces.
 
 NFA active states are printed in deterministic order, with one line for each
-thread and trace entries separated by single spaces.
+thread and trace entries separated by single spaces. Epsilon transitions are
+shown as `<destination-state> e` so each thread retains its complete path.
 
 ## Project structure
 
