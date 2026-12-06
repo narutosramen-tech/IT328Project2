@@ -40,13 +40,13 @@ Completed or substantially implemented:
   undeclared states.
 - Added documentation for the report outline, current status, and team
   contributions.
+- Added the interactive CLI in `main.py` with separate DFA/NFA selection,
+  parser retry handling, machine reuse across input strings, and `q`/`quit`
+  escape commands.
 
 Still in development:
 
-- Connecting the DFA simulator to the CLI and confirming the final output format.
-- NFA simulation beyond epsilon-closure computation and active-thread trace
-  output.
-- Final interactive CLI and exact output contract.
+- Confirming the final output format against instructor test instructions.
 - Instructor test execution, demonstration, final report, and submission
   packaging.
 

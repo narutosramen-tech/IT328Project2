@@ -113,8 +113,9 @@ Run the interactive program from the project root with:
 python main.py
 ```
 
-The CLI and exact prompt/trace wording are still being finalized against the
-instructor's test instructions.
+Use `q` to return to the main menu and `quit` to exit from any prompt. After a
+machine is parsed, multiple input strings can be simulated before returning to
+the main menu.
 
 ## Output requirements
 
@@ -127,9 +128,8 @@ The final output must:
 - Keep normal machine-readable output free of debug messages and unnecessary
   spaces.
 
-NFA active states must be printed in a deterministic order. The final exact
-  punctuation and line format will be documented here once confirmed with the
-  instructor's test cases.
+NFA active states are printed in deterministic order, with one line for each
+thread and trace entries separated by single spaces.
 
 ## Project structure
 
