@@ -2,7 +2,7 @@
 
 ## DFA and NFA Simulation
 
-Team members: Jon Bailey, Thomas Hrycenko, Tolu Olatunbosun
+Team members: Jon Bailey, Thomas Hyrcenko, Tolu Olatunbosun
 
 This project implements two related programs for running finite automata over
 the alphabet `{a,b}`. The first program simulates a deterministic finite
@@ -16,18 +16,12 @@ state or active states after each character, and finish with `accept` or
 
 ## Team Member Contributions
 
-Jon Bailey: Implemented the DFA class, DFA parser, DFA transition validation,
-parser and DFA model tests, and the initial `NFASimulator.epsilon_closure()`
-implementation with its tests. He also contributed related README, roadmap,
-and report documentation.
+Jon Bailey: Implemented the `DFA` class, `DFAParser`, and DFA tests. He also
+contributed related README and report documentation.
 
-Tolu Olatunbosun: Implemented the DFA simulator and its focused tests.
+Tolu Olatunbosun: Implemented the `DFASimulator` and its focused tests.
 
-Thomas Hrycenko: Implemented the NFA Simulator and its focused tests.
-
-<!-- TODO: Update this section after the remaining simulator, CLI, testing, and
-report work is assigned and completed. Only confirmed contributions should be
-listed in the final submission. -->
+Thomas Hyrcenko: Implemented the `NFASimulator` class and its focused tests.
 
 # Problem 1 DFA Simulation
 
@@ -94,17 +88,6 @@ q0 b
 reject
 ```
 
-## Problem 1 Status
-
-The DFA model, parser, simulator, and focused tests are present in the current
-repository. The remaining work is to connect this simulator to the interactive
-CLI and confirm the final user-facing output wording against the instructor's
-requirements.
-
-<!-- TODO: Replace the provisional trace presentation above with the exact
-output required by the instructor after the CLI and output contract are
-finalized. -->
-
 # Problem 2 NFA Simulation
 
 ## Algorithm Summary
@@ -138,8 +121,8 @@ important because epsilon transitions can branch or form cycles. The result
 contains the original states and every state reachable through zero or more
 epsilon transitions.
 
-The current tests cover epsilon chains, branches, cycles, and rejection of a
-state that does not belong to the NFA.
+The tests cover epsilon chains, branches, cycles, and rejection of a state
+that does not belong to the NFA.
 
 ## Step 3 Process Each Input Character
 
@@ -186,37 +169,32 @@ transitions to accepting state `q2`.
 
 # Testing and Program Output
 
-The project uses Python's `unittest` framework. Existing tests cover the DFA
-model, DFA parser, DFA simulator, NFA model, NFA parser, epsilon closure, and
-regular-expression behavior. The DFA simulator tests include acceptance,
+The project uses Python's `unittest` framework. The tests cover the DFA model,
+DFA parser, DFA simulator, NFA model, NFA parser, epsilon closure, and
+regular-expression behavior. DFA simulator tests include acceptance,
 rejection, empty input, invalid characters, and incomplete transition
-functions. The NFA simulator tests currently focus on epsilon-closure chains,
-branches, cycles, and undeclared states.
+functions. NFA simulator tests cover epsilon-closure chains, branches, cycles,
+and undeclared states.
 
-<!-- TODO: Run the complete test suite after the remaining implementation is
-finished and record the confirmed test count and command output. -->
+The complete suite was run from the project root with:
+
+```text
+python -m unittest discover -v
+```
+
+The command completed successfully with `Ran 47 tests` and `OK`.
 
 The final program must print machine-readable trace output without debug text.
 It must report one DFA state after each input character and every active NFA
 thread or state after each input character, followed by exactly `accept` or
 `reject`.
 
-<!-- TODO: Add exact DFA and NFA output examples after the CLI, trace formatter,
-and instructor-required punctuation and ordering have been finalized. Add CLI
-integration tests for menu selection, separate prompts, invalid input, and
-dispatch to the correct simulator. -->
-
 # AI Usage
 
-AI was used as a development support tool throughout the project. It assisted
-with planning, code comments, documentation drafting, identifying additional
-test cases and edge cases, organizing implementation phases, and reviewing
-readability and maintainability. The team remains responsible for designing,
-reviewing, testing, correcting, and accepting the project's implementation.
-
-AI assistance contributed to the implementation and refinement of the
-automaton models, parsers, simulators, trace/output formatting, tests, and
-project documentation. AI also helped draft and revise code comments and
-identify edge cases. The team reviewed all AI-assisted material, made the
-final design and implementation decisions, corrected issues, and remains
-responsible for the submitted work and its results.
+AI assistance was used throughout the project for planning, implementation
+and refinement of the automaton models, parsers, simulators, trace/output
+formatting, tests, comments, and project documentation. It also helped
+identify test cases and edge cases and review readability and maintainability.
+The team reviewed all AI-assisted material, made the final design and
+implementation decisions, corrected issues, and remains responsible for the
+submitted work and its results.

@@ -46,21 +46,19 @@ Completed or substantially implemented:
 
 Still in development:
 
-- Confirming the final output format against instructor test instructions.
-- Instructor test execution, demonstration, final report, and submission
-  packaging.
+- Final report completion and final report metadata cleanup.
 
 ## Contributions
 
 The GitHub issue list defines work areas but does not currently provide a
 reliable completed-work assignment for every issue. The table below records
-confirmed contributions and leaves unconfirmed work explicitly pending.
+the team's currently confirmed contributions.
 
 | Contributor | GitHub identity | Contributions |
 | --- | --- | --- |
 | Jon Bailey | `narutosramen-tech` | DFA class, DFA parser, DFA transition validation, parser and DFA tests, `NFASimulator.epsilon_closure()` and its tests, and related README/roadmap/report documentation. |
 | Tolu Olatunbosun | `ToluO123` | DFA simulator and its focused tests. |
-| Thomas Hrycenko | `thcen-dev` | Contributions to be confirmed. |
+| Thomas Hyrcenko | `thcen-dev` | `NFASimulator` class and focused tests. |
 
 The contribution table must be updated whenever a team member completes a
 feature, test group, report section, demonstration task, or submission task.
